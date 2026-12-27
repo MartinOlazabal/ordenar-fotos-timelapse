@@ -1,44 +1,20 @@
-# Photo Sorter by Date
+# Ordenar fotos para timelapse
 
-Tenia un montón de fotos de un timelapse todas mezcladas y con nombres al azar (IMG_4821.jpg, foto_final2.jpg, etc). Ningún software de timelapse las levantaba en orden porque leía el nombre, no la fecha real.
+Tenía un montón de fotos de un timelapse mezcladas y con nombres al azar. Ningún programa las levantaba en orden, porque se fijan en el nombre y no en la fecha en que se sacaron.
 
-Así que hice este script: lee la fecha en que fue tomada cada foto directamente desde los metadatos EXIF, las ordena cronológicamente y las renombra como 1.jpg, 2.jpg, 3.jpg... para que cualquier programa las importe en el orden correcto.
+Este script lee la fecha de cada foto en sus metadatos (EXIF), las ordena de la más vieja a la más nueva y las renombra `1.jpg`, `2.jpg`, `3.jpg`...
 
----
+## Cómo se usa
 
-## Lo que hace
+Creá una carpeta `timelaps` en el Escritorio, poné las fotos adentro y corré:
 
-- Abre cada imagen y lee el tag EXIF `DateTimeOriginal` (la fecha real de captura)
-- Si la foto no tiene EXIF (por ejemplo capturas de pantalla o imágenes editadas), usa la fecha de modificación del archivo como plan B y te avisa con un ⚠
-- Ordena todo de más vieja a más nueva
-- Renombra en dos pasadas para evitar que se pisen los nombres durante el proceso (ej: que el archivo 2.jpg se llame igual que el original mientras se renombra)
-
-## Requisitos
-
-Python 3.7 o superior y Pillow para leer los EXIF:
-
-```bash
-pip install -r requirements.txt
 ```
-
-## Cómo usarlo
-
-1. Creá una carpeta llamada `timelaps` en tu Escritorio
-2. Tirale adentro todas las fotos que quieras ordenar
-3. Corré el script:
-
-```bash
+pip install -r requirements.txt
 python timelapsrename.py
 ```
 
-Listo. Las fotos van a quedar como `1.jpg`, `2.jpg`, `3.jpg`, etc.
+No borra nada, pero los nombres originales se pierden. Si te importan, hacé una copia antes.
 
-## Formatos que reconoce
+Si una foto no tiene fecha en los metadatos te avisa y usa la del archivo, que puede no ser la real. Pasa por ejemplo con las capturas de pantalla.
 
-jpg, jpeg, png, bmp, tiff, tif, webp, gif
-
-## Cosas a tener en cuenta
-
-- No borra nada, solo renombra
-- Si una foto no tiene EXIF te avisa pero igual la procesa usando la fecha del archivo
-- Fue hecho y probado en Windows, pero debería andar en Mac y Linux también
+Lo hice y lo probé en Windows. Reconoce jpg, png, bmp, tiff, webp y gif.
